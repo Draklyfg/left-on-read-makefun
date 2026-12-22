@@ -1,14 +1,23 @@
+"""A tiny excuse dispenser for the left-on-read contest."""
+
 import os
+from pathlib import Path
 
-ENTRY = "I read it, typed a reply too honest to send, deleted it, typed one too dull to send, and after 16 minutes editing myself, I sent the version that couldn't embarrass me: nothing."
+# One sentence, one mishap: the reply existed, it just went astray.
+EXCUSE = (
+    "I read it at 9:04, drafted three perfect replies in my Notes app, "
+    "chose the funniest one, and then confidently sent it to my dentist."
+)
 
 
-def main():
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(output_dir, exist_ok=True)
-    with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+def drop_the_excuse() -> Path:
+    # Honour the harness folder when it offers one, else the usual spot.
+    landing_pad = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    landing_pad.mkdir(parents=True, exist_ok=True)
+    target = landing_pad / "entry.txt"
+    target.write_text(EXCUSE, encoding="utf-8")
+    return target
 
 
 if __name__ == "__main__":
-    main()
+    drop_the_excuse()
